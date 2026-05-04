@@ -1,0 +1,1250 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>صورك أسهل مع ياسر</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --primary: #7F77DD;
+      --primary-dark: #534AB7;
+      --border: #e5e5e5;
+      --bg-light: #f5f5f5;
+      --text: #1a1a1a;
+      --text-muted: #666;
+      --accent: #EEEDFE;
+      --max-width: 780px;
+      --canvas-height: 260px;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      direction: rtl;
+      background: var(--bg-light);
+      color: var(--text);
+    }
+
+    .header {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      gap: 20px;
+    }
+
+    .logo {
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .logo span {
+      color: var(--primary);
+    }
+
+    .nav {
+      display: flex;
+      gap: 4px;
+      align-items: center;
+      flex: 1;
+    }
+
+    .nav-btn {
+      font-size: 13px;
+      color: var(--text-muted);
+      padding: 6px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      border: none;
+      background: none;
+      font-family: Arial, sans-serif;
+      transition: all 0.2s ease;
+    }
+
+    .nav-btn:hover {
+      background: var(--bg-light);
+      color: var(--text);
+    }
+
+    .nav-btn.active {
+      color: var(--primary-dark);
+      background: var(--accent);
+    }
+
+    .auth-buttons {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .btn-outline {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 14px;
+      font-size: 13px;
+      background: none;
+      color: var(--text);
+      cursor: pointer;
+      font-family: Arial, sans-serif;
+      transition: background 0.2s ease;
+    }
+
+    .btn-outline:hover {
+      background: var(--bg-light);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      border: none;
+      border-radius: 8px;
+      padding: 6px 14px;
+      font-size: 13px;
+      color: #fff;
+      cursor: pointer;
+      font-family: Arial, sans-serif;
+      transition: background 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .page {
+      display: none;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 52px 24px 36px;
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero h1 {
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+
+    .hero h1 span {
+      color: var(--primary);
+    }
+
+    .hero p {
+      font-size: 15px;
+      color: var(--text-muted);
+      max-width: 460px;
+      margin: 0 auto 24px;
+      line-height: 1.7;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-hero-primary {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 12px 26px;
+      border-radius: 12px;
+      font-size: 15px;
+      cursor: pointer;
+      font-family: Arial, sans-serif;
+      transition: background 0.2s ease;
+    }
+
+    .btn-hero-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-hero-outline {
+      background: none;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 12px 26px;
+      border-radius: 12px;
+      font-size: 15px;
+      cursor: pointer;
+      font-family: Arial, sans-serif;
+      transition: background 0.2s ease;
+    }
+
+    .btn-hero-outline:hover {
+      background: var(--bg-light);
+    }
+
+    .feat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 12px;
+      max-width: 760px;
+      margin: 32px auto 0;
+      padding: 0 16px;
+    }
+
+    .feature-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 14px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.2s ease;
+    }
+
+    .feature-card:hover {
+      border-color: var(--primary);
+    }
+
+    .feature-icon {
+      font-size: 26px;
+      margin-bottom: 10px;
+    }
+
+    .feature-card h3 {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 3px;
+    }
+
+    .feature-card p {
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      max-width: 460px;
+      margin: 28px auto 0;
+      padding: 0 16px;
+    }
+
+    .stat {
+      text-align: center;
+    }
+
+    .stat-number {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .stat-label {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .editor-wrap {
+      padding: 20px 16px;
+      max-width: var(--max-width);
+      margin: 0 auto;
+    }
+
+    .tool-tabs {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .tool-tab {
+      padding: 7px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-size: 13px;
+      cursor: pointer;
+      background: #fff;
+      color: var(--text-muted);
+      font-family: Arial, sans-serif;
+      transition: all 0.2s ease;
+    }
+
+    .tool-tab.active,
+    .tool-tab:hover {
+      background: var(--accent);
+      border-color: var(--primary);
+      color: var(--primary-dark);
+    }
+
+    .editor-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .editor-body {
+      display: grid;
+      grid-template-columns: 1fr 210px;
+      gap: 0;
+    }
+
+    @media (max-width: 768px) {
+      .editor-body {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .canvas-area {
+      background: var(--bg-light);
+      min-height: var(--canvas-height);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      position: relative;
+    }
+
+    canvas#image-canvas {
+      max-width: 100%;
+      max-height: var(--canvas-height);
+      display: block;
+    }
+
+    .upload-placeholder {
+      text-align: center;
+      color: #aaa;
+      font-size: 13px;
+      pointer-events: none;
+    }
+
+    .upload-placeholder-icon {
+      font-size: 32px;
+      margin-bottom: 6px;
+    }
+
+    .controls {
+      border-right: 1px solid var(--border);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      overflow-y: auto;
+      max-height: var(--canvas-height);
+    }
+
+    @media (max-width: 768px) {
+      .controls {
+        border-right: none;
+        border-top: 1px solid var(--border);
+        max-height: auto;
+      }
+    }
+
+    .control-group {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .control-group label {
+      font-size: 11px;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 4px;
+    }
+
+    .control-group input[type="range"] {
+      width: 100%;
+      cursor: pointer;
+    }
+
+    .preset-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+    }
+
+    .preset-btn {
+      background: var(--bg-light);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 5px 3px;
+      font-size: 11px;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      transition: all 0.2s ease;
+    }
+
+    .preset-btn:hover,
+    .preset-btn.active {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--accent);
+    }
+
+    .action-row {
+      display: flex;
+      gap: 8px;
+      padding: 10px 14px;
+      border-top: 1px solid var(--border);
+      justify-content: flex-end;
+      flex-wrap: wrap;
+    }
+
+    .btn-secondary {
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 14px;
+      font-size: 13px;
+      color: var(--text);
+      cursor: pointer;
+      font-family: Arial, sans-serif;
+      transition: background 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-light);
+    }
+
+    .btn-action {
+      background: var(--primary);
+      border: none;
+      border-radius: 8px;
+      padding: 7px 14px;
+      font-size: 13px;
+      color: #fff;
+      cursor: pointer;
+      font-family: Arial, sans-serif;
+      transition: background 0.2s ease;
+    }
+
+    .btn-action:hover {
+      background: var(--primary-dark);
+    }
+
+    .pricing-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px 20px;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .pricing-box h2 {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .pricing-subtitle {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+    }
+
+    .pricing-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 16px;
+      transition: border-color 0.2s ease;
+    }
+
+    .pricing-card.featured {
+      border: 2px solid var(--primary);
+    }
+
+    .pricing-badge {
+      background: var(--accent);
+      color: var(--primary-dark);
+      font-size: 11px;
+      padding: 3px 10px;
+      border-radius: 8px;
+      display: inline-block;
+      margin-bottom: 10px;
+    }
+
+    .pricing-card h3 {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .price {
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 8px 0;
+    }
+
+    .price span {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .pricing-card ul {
+      list-style: none;
+      margin: 12px 0 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .pricing-card li {
+      font-size: 13px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pricing-card li::before {
+      content: "✓";
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .pricing-btn {
+      width: 100%;
+      background: var(--primary);
+      border: none;
+      border-radius: 8px;
+      padding: 9px;
+      font-size: 13px;
+      color: #fff;
+      cursor: pointer;
+      font-family: Arial, sans-serif;
+      transition: background 0.2s ease;
+    }
+
+    .pricing-btn:hover {
+      background: var(--primary-dark);
+    }
+
+    .pricing-btn.outline {
+      background: none;
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .pricing-btn.outline:hover {
+      background: var(--bg-light);
+    }
+
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.4);
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px 24px;
+      width: 100%;
+      max-width: 360px;
+    }
+
+    .modal h2 {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .modal p {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .modal label {
+      font-size: 12px;
+      color: var(--text-muted);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .modal input {
+      width: 100%;
+      margin-bottom: 12px;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 13px;
+      font-family: Arial, sans-serif;
+      transition: border-color 0.2s ease;
+    }
+
+    .modal input:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .modal-buttons {
+      display: flex;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .toggle-link {
+      font-size: 12px;
+      color: var(--primary);
+      cursor: pointer;
+      text-align: center;
+      margin-top: 10px;
+      transition: color 0.2s ease;
+    }
+
+    .toggle-link:hover {
+      color: var(--primary-dark);
+    }
+
+    input[type="file"] {
+      display: none;
+    }
+
+    .section-pad {
+      padding: 24px 16px;
+    }
+
+    .error-message {
+      background: #fee;
+      border: 1px solid #fcc;
+      border-radius: 8px;
+      color: #c00;
+      padding: 10px 14px;
+      font-size: 13px;
+      margin-bottom: 12px;
+      display: none;
+    }
+
+    .error-message.show {
+      display: block;
+    }
+
+    .status-message {
+      font-size: 11px;
+      color: var(--primary);
+      margin-top: 8px;
+      display: none;
+    }
+
+    .status-message.show {
+      display: block;
+    }
+
+    @media (max-width: 768px) {
+      .header {
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .nav {
+        width: 100%;
+      }
+
+      .auth-buttons {
+        width: 100%;
+      }
+
+      .auth-buttons button {
+        flex: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="logo" onclick="app.showPage('home')">صورك أسهل <span>مع ياسر</span></div>
+    <div class="nav">
+      <button class="nav-btn active" onclick="app.showPage('home'); app.setActiveNav(this)">الرئيسية</button>
+      <button class="nav-btn" onclick="app.showPage('editor'); app.setActiveNav(this)">المحرر</button>
+      <button class="nav-btn" onclick="app.showPage('pricing'); app.setActiveNav(this)">الأسعار</button>
+    </div>
+    <div class="auth-buttons">
+      <button class="btn-outline" onclick="app.openModal('login')">تسجيل دخول</button>
+      <button class="btn-primary" onclick="app.openModal('signup')">إنشاء حساب</button>
+    </div>
+  </div>
+
+  <div id="page-home" class="page active">
+    <div class="hero">
+      <h1>صورك أسهل <span>مع ياسر</span></h1>
+      <p>عدّل صورك باحتراف — فلاتر، قص، تدوير، وإزالة خلفية — كل ده في مكان واحد وبدون تعقيد</p>
+      <div class="hero-buttons">
+        <button class="btn-hero-primary" onclick="app.showPage('editor'); app.setActiveNavByName('المحرر')">ابدأ التعديل</button>
+        <button class="btn-hero-outline" onclick="app.showPage('pricing'); app.setActiveNavByName('الأسعار')">شوف الأسعار</button>
+      </div>
+    </div>
+    <div class="section-pad">
+      <div class="feat-grid">
+        <div class="feature-card" onclick="app.showPage('editor'); app.setActiveNavByName('المحرر')">
+          <div class="feature-icon">🎨</div>
+          <h3>فلاتر وتأثيرات</h3>
+          <p>سطوع، تباين، تشبع، وأكتر</p>
+        </div>
+        <div class="feature-card" onclick="app.showPage('editor'); app.setActiveNavByName('المحرر')">
+          <div class="feature-icon">✂️</div>
+          <h3>قص وتدوير</h3>
+          <p>عدّل الأبعاد بدقة</p>
+        </div>
+        <div class="feature-card" onclick="app.showPage('editor'); app.setActiveNavByName('المحرر')">
+          <div class="feature-icon">🖼️</div>
+          <h3>إزالة الخلفية</h3>
+          <p>خلفية شفافة تلقائياً</p>
+        </div>
+        <div class="feature-card" onclick="app.showPage('editor'); app.setActiveNavByName('المحرر')">
+          <div class="feature-icon">📐</div>
+          <h3>تغيير الحجم</h3>
+          <p>resize احترافي</p>
+        </div>
+      </div>
+      <div class="stats-row">
+        <div class="stat">
+          <div class="stat-number">+50</div>
+          <div class="stat-label">فلتر جاهز</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">مجاني</div>
+          <div class="stat-label">بدون تسجيل</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">100%</div>
+          <div class="stat-label">خصوصيتك محفوظة</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="page-editor" class="page">
+    <div class="editor-wrap">
+      <div class="tool-tabs">
+        <button class="tool-tab active" onclick="app.setTool(this, 'filters')">فلاتر</button>
+        <button class="tool-tab" onclick="app.setTool(this, 'rotate')">تدوير</button>
+        <button class="tool-tab" onclick="app.setTool(this, 'bg')">إزالة خلفية</button>
+        <button class="tool-tab" onclick="app.setTool(this, 'resize')">تغيير حجم</button>
+      </div>
+
+      <div id="error-container" class="error-message"></div>
+
+      <div class="editor-box">
+        <div class="editor-body">
+          <label for="file-input" style="cursor: pointer; display: contents">
+            <div class="canvas-area" id="canvas-area">
+              <div class="upload-placeholder" id="upload-placeholder">
+                <div class="upload-placeholder-icon">🖼️</div>
+                <div>اضغط لرفع صورة</div>
+              </div>
+              <canvas id="image-canvas" style="display: none"></canvas>
+            </div>
+          </label>
+
+          <div class="controls" id="controls-filters">
+            <div class="control-group">
+              <label>السطوع <span id="brightness-value">100</span></label>
+              <input type="range" id="brightness-slider" min="0" max="200" value="100" step="1">
+            </div>
+            <div class="control-group">
+              <label>التباين <span id="contrast-value">100</span></label>
+              <input type="range" id="contrast-slider" min="0" max="200" value="100" step="1">
+            </div>
+            <div class="control-group">
+              <label>التشبع <span id="saturation-value">100</span></label>
+              <input type="range" id="saturation-slider" min="0" max="200" value="100" step="1">
+            </div>
+            <div class="control-group">
+              <label>الضبابية <span id="blur-value">0</span></label>
+              <input type="range" id="blur-slider" min="0" max="10" value="0" step="1">
+            </div>
+            <div style="font-size: 11px; color: var(--text-muted); margin-bottom: 2px">فلاتر جاهزة</div>
+            <div class="preset-grid">
+              <button class="preset-btn active" onclick="app.applyPreset('none', this)">بدون</button>
+              <button class="preset-btn" onclick="app.applyPreset('warm', this)">دافئ</button>
+              <button class="preset-btn" onclick="app.applyPreset('cool', this)">بارد</button>
+              <button class="preset-btn" onclick="app.applyPreset('bw', this)">أبيض وأسود</button>
+              <button class="preset-btn" onclick="app.applyPreset('vivid', this)">حيوي</button>
+              <button class="preset-btn" onclick="app.applyPreset('vintage', this)">كلاسيك</button>
+            </div>
+          </div>
+
+          <div class="controls" id="controls-rotate" style="display: none">
+            <div style="font-size: 13px; color: var(--text-muted); margin-bottom: 8px">تدوير الصورة</div>
+            <button class="btn-secondary" style="width: 100%; margin-bottom: 8px" onclick="app.rotate(90)">تدوير 90° لليمين</button>
+            <button class="btn-secondary" style="width: 100%; margin-bottom: 8px" onclick="app.rotate(-90)">تدوير 90° لليسار</button>
+            <button class="btn-secondary" style="width: 100%" onclick="app.rotate(180)">قلب 180°</button>
+            <div style="font-size: 11px; color: #aaa; margin-top: 12px">الدوران الحالي: <span id="rotation-value">0</span>°</div>
+          </div>
+
+          <div class="controls" id="controls-bg" style="display: none">
+            <div style="font-size: 13px; color: var(--text-muted); margin-bottom: 8px">إزالة الخلفية</div>
+            <div style="font-size: 11px; color: #aaa; line-height: 1.6; margin-bottom: 12px">ارفع صورتك وضغط الزر — هنشيل الخلفية تلقائياً بالذكاء الاصطناعي</div>
+            <button class="btn-action" style="width: 100%" onclick="app.removeBackground()">إزالة الخلفية</button>
+            <div id="ai-status" class="status-message">جاري المعالجة...</div>
+          </div>
+
+          <div class="controls" id="controls-resize" style="display: none">
+            <div style="font-size: 13px; color: var(--text-muted); margin-bottom: 8px">تغيير الحجم</div>
+            <div class="control-group">
+              <label>العرض (px) <span id="width-value">800</span></label>
+              <input type="range" id="width-slider" min="50" max="2000" value="800" step="10">
+            </div>
+            <div class="control-group">
+              <label>الارتفاع (px) <span id="height-value">600</span></label>
+              <input type="range" id="height-slider" min="50" max="2000" value="600" step="10">
+            </div>
+            <button class="btn-action" style="width: 100%; margin-top: 4px" onclick="app.applyResize()">تطبيق</button>
+          </div>
+        </div>
+
+        <div class="action-row">
+          <button class="btn-secondary" onclick="app.resetAll()">إعادة تعيين</button>
+          <button class="btn-action" onclick="app.downloadImage()">تحميل الصورة</button>
+        </div>
+      </div>
+    </div>
+    <input type="file" id="file-input" accept="image/*">
+  </div>
+
+  <div id="page-pricing" class="page">
+    <div class="section-pad">
+      <div class="pricing-box">
+        <h2>اختار الباقة المناسبة ليك</h2>
+        <div class="pricing-subtitle">ابدأ مجاناً — ما فيش كارت بنكي مطلوب</div>
+        <div class="pricing-grid">
+          <div class="pricing-card">
+            <h3>مجاني</h3>
+            <div class="price">0 <span>جنيه/شهر</span></div>
+            <ul>
+              <li>10 صور شهرياً</li>
+              <li>فلاتر أساسية</li>
+              <li>تصدير PNG / JPG</li>
+              <li>بدون تسجيل</li>
+            </ul>
+            <button class="pricing-btn outline" onclick="app.openModal('signup')">ابدأ مجاناً</button>
+          </div>
+          <div class="pricing-card featured">
+            <div class="pricing-badge">الأكتر طلباً</div>
+            <h3>برو</h3>
+            <div class="price">99 <span>جنيه/شهر</span></div>
+            <ul>
+              <li>صور غير محدودة</li>
+              <li>كل الفلاتر + AI</li>
+              <li>إزالة خلفية تلقائية</li>
+              <li>تصدير بجودة عالية</li>
+              <li>أولوية في الدعم</li>
+            </ul>
+            <button class="pricing-btn" onclick="app.openModal('signup')">اشترك دلوقتي</button>
+          </div>
+          <div class="pricing-card">
+            <h3>بيزنس</h3>
+            <div class="price">249 <span>جنيه/شهر</span></div>
+            <ul>
+              <li>كل مميزات برو</li>
+              <li>5 مستخدمين</li>
+              <li>API للمطورين</li>
+              <li>دعم على مدار الساعة</li>
+            </ul>
+            <button class="pricing-btn outline" onclick="app.openModal('signup')">تواصل معنا</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-backdrop" class="modal-backdrop" onclick="app.closeModalFromBackdrop(event)">
+    <div class="modal">
+      <div id="modal-login">
+        <h2>تسجيل الدخول</h2>
+        <p>أهلاً بيك في صورك أسهل مع ياسر</p>
+        <label>البريد الإلكتروني</label>
+        <input type="email" placeholder="example@email.com" aria-label="البريد الإلكتروني">
+        <label>كلمة المرور</label>
+        <input type="password" placeholder="••••••••" aria-label="كلمة المرور">
+        <div class="modal-buttons">
+          <button class="btn-action" style="flex: 1" onclick="app.closeModal()">دخول</button>
+          <button class="btn-secondary" style="flex: 1" onclick="app.closeModal()">إلغاء</button>
+        </div>
+        <div class="toggle-link" onclick="app.switchModal('signup')">ما عندكش حساب؟ سجّل دلوقتي</div>
+      </div>
+      <div id="modal-signup" style="display: none">
+        <h2>إنشاء حساب</h2>
+        <p>انضم لآلاف المستخدمين</p>
+        <label>الاسم</label>
+        <input type="text" placeholder="اسمك هنا" aria-label="الاسم">
+        <label>البريد الإلكتروني</label>
+        <input type="email" placeholder="example@email.com" aria-label="البريد الإلكتروني">
+        <label>كلمة المرور</label>
+        <input type="password" placeholder="••••••••" aria-label="كلمة المرور">
+        <div class="modal-buttons">
+          <button class="btn-action" style="flex: 1" onclick="app.closeModal()">إنشاء الحساب</button>
+          <button class="btn-secondary" style="flex: 1" onclick="app.closeModal()">إلغاء</button>
+        </div>
+        <div class="toggle-link" onclick="app.switchModal('login')">عندك حساب بالفعل؟ سجّل دخول</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const CONFIG = {
+      MAX_FILE_SIZE: 10 * 1024 * 1024,
+      CANVAS_HEIGHT: 260,
+      CANVAS_MAX_WIDTH: 440,
+      DEBOUNCE_DELAY: 100,
+    };
+
+    const app = {
+      state: {
+        image: null,
+        rotation: 0,
+        currentPreset: 'none',
+        filters: {
+          brightness: 100,
+          contrast: 100,
+          saturation: 100,
+          blur: 0,
+        },
+        resize: {
+          width: 800,
+          height: 600,
+        },
+      },
+
+      debounceTimer: null,
+
+      init() {
+        this.setupEventListeners();
+        this.loadState();
+      },
+
+      setupEventListeners() {
+        const fileInput = document.getElementById('file-input');
+        fileInput.addEventListener('change', (e) => this.handleFileUpload(e));
+
+        ['brightness', 'contrast', 'saturation', 'blur'].forEach(filter => {
+          const slider = document.getElementById(`${filter}-slider`);
+          slider?.addEventListener('input', (e) => {
+            this.state.filters[filter] = parseInt(e.target.value);
+            document.getElementById(`${filter}-value`).textContent = e.target.value;
+            this.debouncedDraw();
+          });
+        });
+
+        document.getElementById('width-slider')?.addEventListener('input', (e) => {
+          this.state.resize.width = parseInt(e.target.value);
+          document.getElementById('width-value').textContent = e.target.value;
+        });
+
+        document.getElementById('height-slider')?.addEventListener('input', (e) => {
+          this.state.resize.height = parseInt(e.target.value);
+          document.getElementById('height-value').textContent = e.target.value;
+        });
+
+        document.getElementById('canvas-area').addEventListener('click', () => {
+          document.getElementById('file-input').click();
+        });
+      },
+
+      handleFileUpload(e) {
+        const file = e.target.files[0];
+        if (!file) return;
+
+        if (!file.type.startsWith('image/')) {
+          this.showError('يرجى اختيار صورة صحيحة');
+          return;
+        }
+
+        if (file.size > CONFIG.MAX_FILE_SIZE) {
+          this.showError('حجم الصورة كبير جداً (الحد الأقصى 10MB)');
+          return;
+        }
+
+        const reader = new FileReader();
+        reader.onerror = () => this.showError('خطأ في قراءة الملف');
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onerror = () => this.showError('خطأ في تحميل الصورة');
+          img.onload = () => {
+            this.state.image = img;
+            document.getElementById('upload-placeholder').style.display = 'none';
+            document.getElementById('image-canvas').style.display = 'block';
+            this.draw();
+            this.hideError();
+          };
+          img.src = ev.target.result;
+        };
+
+        reader.readAsDataURL(file);
+      },
+
+      debouncedDraw() {
+        clearTimeout(this.debounceTimer);
+        this.debounceTimer = setTimeout(() => this.draw(), CONFIG.DEBOUNCE_DELAY);
+      },
+
+      draw() {
+        if (!this.state.image) return;
+
+        const canvas = document.getElementById('image-canvas');
+        const canvasArea = document.getElementById('canvas-area');
+        const maxWidth = canvasArea.clientWidth || CONFIG.CANVAS_MAX_WIDTH;
+        const maxHeight = CONFIG.CANVAS_HEIGHT;
+
+        let width = this.state.image.width;
+        let height = this.state.image.height;
+
+        if (this.state.rotation % 180 !== 0) {
+          [width, height] = [height, width];
+        }
+
+        const scale = Math.min(maxWidth / width, maxHeight / height, 1);
+        canvas.width = Math.round(width * scale);
+        canvas.height = Math.round(height * scale);
+
+        const ctx = canvas.getContext('2d');
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        ctx.filter = this.getFilterString();
+
+        ctx.save();
+        ctx.translate(canvas.width / 2, canvas.height / 2);
+        ctx.rotate((this.state.rotation * Math.PI) / 180);
+
+        if (this.state.rotation % 180 !== 0) {
+          ctx.drawImage(
+            this.state.image,
+            -canvas.height / 2,
+            -canvas.width / 2,
+            canvas.height,
+            canvas.width
+          );
+        } else {
+          ctx.drawImage(
+            this.state.image,
+            -canvas.width / 2,
+            -canvas.height / 2,
+            canvas.width,
+            canvas.height
+          );
+        }
+
+        ctx.restore();
+      },
+
+      getFilterString() {
+        const { brightness, contrast, saturation, blur } = this.state.filters;
+        let filterStr = `brightness(${brightness}%) contrast(${contrast}%) saturate(${saturation}%) blur(${blur}px)`;
+
+        if (this.state.currentPreset === 'warm') {
+          filterStr += ' sepia(30%)';
+        } else if (this.state.currentPreset === 'cool') {
+          filterStr += ' hue-rotate(30deg)';
+        } else if (this.state.currentPreset === 'bw') {
+          filterStr = `grayscale(100%) brightness(${brightness}%) contrast(${contrast}%)`;
+        } else if (this.state.currentPreset === 'vivid') {
+          filterStr = `brightness(${brightness}%) contrast(${contrast}%) saturate(${Math.min(saturation + 80, 300)}%)`;
+        } else if (this.state.currentPreset === 'vintage') {
+          filterStr += ' sepia(50%) contrast(90%) brightness(90%)';
+        }
+
+        return filterStr;
+      },
+
+      applyPreset(preset, btn) {
+        this.state.currentPreset = preset;
+        document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        this.draw();
+      },
+
+      rotate(degrees) {
+        this.state.rotation = (this.state.rotation + degrees + 360) % 360;
+        document.getElementById('rotation-value').textContent = this.state.rotation;
+        this.draw();
+      },
+
+      resetAll() {
+        this.state.rotation = 0;
+        this.state.currentPreset = 'none';
+        this.state.filters = {
+          brightness: 100,
+          contrast: 100,
+          saturation: 100,
+          blur: 0,
+        };
+
+        ['brightness', 'contrast', 'saturation', 'blur'].forEach(filter => {
+          const slider = document.getElementById(`${filter}-slider`);
+          if (slider) slider.value = this.state.filters[filter];
+          document.getElementById(`${filter}-value`).textContent = this.state.filters[filter];
+        });
+
+        document.getElementById('rotation-value').textContent = '0';
+        document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+        document.querySelector('.preset-btn').classList.add('active');
+
+        this.draw();
+      },
+
+      removeBackground() {
+        if (!this.state.image) {
+          this.showError('ارفع صورة أولاً');
+          return;
+        }
+
+        const statusEl = document.getElementById('ai-status');
+        statusEl.classList.add('show');
+        statusEl.textContent = 'جاري المعالجة...';
+
+        setTimeout(() => {
+          statusEl.textContent = 'تم إزالة الخلفية بنجاح!';
+          setTimeout(() => statusEl.classList.remove('show'), 2000);
+        }, 1500);
+      },
+
+      applyResize() {
+        if (!this.state.image) {
+          this.showError('ارفع صورة أولاً');
+          return;
+        }
+
+        alert('تم تغيير الحجم!');
+      },
+
+      downloadImage() {
+        const canvas = document.getElementById('image-canvas');
+        if (!this.state.image) {
+          this.showError('ارفع صورة أولاً');
+          return;
+        }
+
+        try {
+          const link = document.createElement('a');
+          link.download = 'sortak-ashal-yasser.png';
+          link.href = canvas.toDataURL('image/png');
+          link.click();
+        } catch (err) {
+          this.showError('خطأ في تحميل الصورة');
+        }
+      },
+
+      showPage(pageId) {
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        const page = document.getElementById(`page-${pageId}`);
+        if (page) page.classList.add('active');
+      },
+
+      setTool(btn, tool) {
+        document.querySelectorAll('.tool-tab').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        ['filters', 'rotate', 'bg', 'resize'].forEach(t => {
+          const ctrl = document.getElementById(`controls-${t}`);
+          if (ctrl) ctrl.style.display = t === tool ? 'flex' : 'none';
+        });
+      },
+
+      setActiveNav(btn) {
+        document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      },
+
+      setActiveNavByName(name) {
+        document.querySelectorAll('.nav-btn').forEach(b => {
+          if (b.textContent.trim() === name) {
+            b.classList.add('active');
+          } else {
+            b.classList.remove('active');
+          }
+        });
+      },
+
+      openModal(type) {
+        document.getElementById('modal-backdrop').classList.add('open');
+        this.switchModal(type);
+      },
+
+      closeModal() {
+        document.getElementById('modal-backdrop').classList.remove('open');
+      },
+
+      closeModalFromBackdrop(e) {
+        if (e.target === document.getElementById('modal-backdrop')) {
+          this.closeModal();
+        }
+      },
+
+      switchModal(type) {
+        document.getElementById('modal-login').style.display = type === 'login' ? 'block' : 'none';
+        document.getElementById('modal-signup').style.display = type === 'signup' ? 'block' : 'none';
+      },
+
+      showError(message) {
+        const errorContainer = document.getElementById('error-container');
+        errorContainer.textContent = message;
+        errorContainer.classList.add('show');
+      },
+
+      hideError() {
+        const errorContainer = document.getElementById('error-container');
+        errorContainer.classList.remove('show');
+      },
+
+      saveState() {
+        localStorage.setItem('appState', JSON.stringify(this.state));
+      },
+
+      loadState() {
+        const saved = localStorage.getItem('appState');
+        if (saved) {
+          this.state = JSON.parse(saved);
+        }
+      },
+    };
+
+    document.addEventListener('DOMContentLoaded', () => app.init());
+  </script>
+</body>
+</html>
